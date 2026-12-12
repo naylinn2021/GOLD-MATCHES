@@ -1,0 +1,56 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #0A0C10;
+    color: #F8FAFC;
+    scroll-behavior: smooth;
+  }
+
+  /* Optical weight compensation for light text on dark broadcast surfaces */
+  body {
+    letter-spacing: 0.01em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Spatial TV Remote / Keyboard Focus Ring */
+[data-tv-focusable="true"]:focus-visible,
+[data-tv-focusable="true"].tv-focused {
+  outline: 3px solid #F5C451;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px rgba(245, 196, 81, 0.18);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 10-foot TV Scale Mode */
+html.tv-mode {
+  font-size: 18px;
+}
+
+/* Clean horizontal scrollbars for touch carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
